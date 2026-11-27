@@ -201,12 +201,12 @@
       "saved_bytes": 234
     },
     "get.css": {
-      "source_sha256": "3256b3208769bddf155dd44bbc4efbf0f422f2c61b1d9d374b4fc23848dad4db",
-      "source_bytes": 2402,
-      "output": "assets/optimized/css/get.de431b5a6d15dc26.min.css",
-      "output_sha256": "de431b5a6d15dc263088b467fb04fd1be5cf266008185b1ba4d45f0216219e12",
-      "output_bytes": 2258,
-      "saved_bytes": 144
+      "source_sha256": "2a287ec03ca9ad31a2b4dac6a6c73e503e03c677e699d880e4ca1393bba2aa66",
+      "source_bytes": 4298,
+      "output": "assets/optimized/css/get.4078de07408e7570.min.css",
+      "output_sha256": "4078de07408e757029bc1132e743be7438865dcf8b79c54ebb80d7615c6eaf32",
+      "output_bytes": 3850,
+      "saved_bytes": 448
     },
     "mobile.css": {
       "source_sha256": "b2db4cfc95cbcca5185fe53d9967ce6108e633fd92b853bbfb95dc6bff9d8f1f",
