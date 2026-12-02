@@ -1,48 +1,126 @@
 <!doctype html>
-<html lang="en" class="studio-home">
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050505"><meta name="description" content="gLitCh Labs — a small studio building focused, privacy-minded apps. Discover Expenses, AURA, and Lumen.">
-<title>gLitCh Labs — Small studio. Clear purpose.</title>
-<link rel="icon" href="assets/optimized/images/glitchlabs.889588fa2a121724.png"><link rel="stylesheet" href="assets/optimized/css/styles.33936f59f160d2fd.min.css"><link rel="stylesheet" href="assets/optimized/css/product-themes.2fd1cf4d71595c02.min.css">
-<script src="assets/optimized/js/script.97ea315461fc350c.js" defer></script>
-<link rel="stylesheet" href="assets/optimized/css/fonts.22080ed0820d31af.min.css"><link rel="stylesheet" href="assets/optimized/css/typography.99b1fd5f12a207d4.min.css"><link rel="stylesheet" href="assets/optimized/css/navigation.7bf84c09f43bc18e.min.css"><link rel="stylesheet" href="assets/optimized/css/mobile.26798943b1fe419e.min.css"><link rel="stylesheet" href="assets/optimized/css/studio-theme.30eebe2ff7f128fa.min.css"><link data-optimized-preload rel="preload" as="font" type="font/woff2" crossorigin href="assets/optimized/fonts/font-10.aa357afe8ae1aada.woff2"><link data-optimized-preload rel="preload" as="font" type="font/woff2" crossorigin href="assets/optimized/fonts/font-4.2ea1bf6e4127eebf.woff2"></head>
+  <meta charset="utf-8">
+  <base href="./">
+  <script>
+    const oldApp = location.hash.slice(1);
+    if (oldApp === 'studio') location.replace(new URL('about.html' + location.search, document.baseURI));
+    if (["expenses","aura","lumen"].includes(oldApp)) location.replace(new URL(oldApp + '/' + location.search, document.baseURI));
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171411">
+  <meta name="robots" content="index,follow">
+  <meta name="description" content="Explore three everyday apps by gLitCh Labs through their objects, materials, and design.">
+  <title>The Everyday Collection · gLitCh Labs</title>
+  <link rel="canonical" href="https://theglitchlabs.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="gLitCh Labs">
+  <meta property="og:title" content="The Everyday Collection · gLitCh Labs">
+  <meta property="og:description" content="Explore three everyday apps by gLitCh Labs through their objects, materials, and design.">
+  <meta property="og:url" content="https://theglitchlabs.com/">
+  <meta property="og:image" content="https://theglitchlabs.com/assets/share/collection.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Expenses, AURA and Lumen on dark satin. gLitCh Labs: Small by choice. Thoughtful by nature.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Everyday Collection · gLitCh Labs">
+  <meta name="twitter:description" content="Explore three everyday apps by gLitCh Labs through their objects, materials, and design.">
+  <meta name="twitter:image" content="https://theglitchlabs.com/assets/share/collection.jpg">
+  <meta name="twitter:image:alt" content="Expenses, AURA and Lumen on dark satin. gLitCh Labs: Small by choice. Thoughtful by nature.">
+  <link rel="icon" href="./assets/studio-favicon.ico" type="image/x-icon">
+  <link rel="preload" as="image" fetchpriority="high" href="./assets/collection-satin.webp">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./vendor/lenis.css">
+  <link rel="stylesheet" href="./collection.css">
+  <link rel="stylesheet" href="./stories.css">
+  <link rel="stylesheet" href="./expenses.css">
+  <link rel="stylesheet" href="./aura.css">
+  <link rel="stylesheet" href="./lumen.css">
+  <link rel="stylesheet" href="./wordmarks.css">
+  <script type="module" src="./collection.js"></script>
+</head>
 <body>
-<a class="skip" href="#expenses">Skip to products</a>
-<header class="navigation">
-<a class="brand" href="#home" aria-label="gLitCh Labs home"><img src="assets/optimized/images/glitchlabs.28737668f879555d.webp" width="32" height="32" alt=""><span>gLitCh Labs</span></a>
-<nav aria-label="Main navigation"><a href="#expenses">Our apps</a><a href="#studio">The studio</a><a class="contact-link" href="mailto:glitchlabsio@gmail.com">Say hello <span>↗</span></a></nav>
-</header>
-<main>
-<section id="home" class="scene hero" aria-labelledby="hero-title">
-<!-- Set data-src to assets/hero.mp4 when your Runway video is ready. The logo stays visible until the video can play. -->
-<video class="hero-video" data-src="" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
-<div class="hero-atmosphere" aria-hidden="true"><div class="beam beam-one"></div><div class="beam beam-two"></div><div class="horizon"></div><div class="titanium-halo"></div></div>
-<div class="hero-content"><p class="eyebrow"><span class="studio-signal" aria-hidden="true"></span> Independent by nature.</p><div class="hero-emblem"><div class="emblem-glow"></div><img src="assets/optimized/images/glitchlabs.28737668f879555d.webp" alt="" width="1280" height="1280" fetchpriority="high"></div><h1 id="hero-title">gLitCh Labs<span class="title-dot">.</span></h1><p class="hero-description">Everyday apps.<br class="hero-linebreak"> Uncommon attention to detail.</p></div>
-<div class="scene-bottom"><span class="small-label">Thoughtfully built. Independently made.</span><a class="scroll-cue" href="#expenses">Explore our apps <span>↓</span></a><span class="small-label right-label">Money. Mind. Everyday life.</span></div>
-</section>
-<section id="expenses" class="scene product expenses" aria-labelledby="expenses-title">
-<div class="product-copy"><p class="eyebrow"><span class="status-dot"></span> Money, made simple</p><h2 id="expenses-title">Expenses<span>.</span></h2><p class="product-tagline"><span class="desktop-copy">Life adds up.<br>Make sense of it.</span><span class="mobile-copy">Life adds up. Find clarity.</span></p><p class="description"><span class="desktop-copy">Your spending. Your shared tabs. One clear picture. Track expenses on your device, and sync when you’re ready.</span><span class="mobile-copy">Track spending. Split the tab. Stay in control.</span></p><div class="features"><span>Local-first</span><span>Shared expenses</span><span>Optional sync</span></div><a class="pill" href="expenses/index.html">Discover Expenses <span>↗</span></a></div>
-<div class="product-art" aria-hidden="true"><div class="orbital orbital-one"></div><div class="orbital orbital-two"></div><div class="art-glow"></div><span class="art-caption caption-top">A little order. A lot of clarity.</span><img src="assets/optimized/images/expenses.218dc64e5888b5b5.webp" alt="" width="1280" height="1280"><span class="art-caption caption-bottom">Less keeping track. More living.</span></div>
-<div class="scene-bottom"><span class="small-label">The everyday collection</span><a class="next-link" href="#aura">Up next · AURA <span>↓</span></a></div>
-</section>
-<section id="aura" class="scene product aura" aria-labelledby="aura-title">
-<div class="product-copy"><p class="eyebrow"><span class="status-dot"></span> Perspective, written in the stars</p><h2 id="aura-title">AURA<span>.</span></h2><p class="product-tagline"><span class="desktop-copy">Ancient wisdom.<br>A clearer view.</span><span class="mobile-copy">Your stars. A clearer view.</span></p><p class="description"><span class="desktop-copy">Explore Vedic astrology through thoughtfully presented charts, predictions, Porutham, and the Tamil calendar.</span><span class="mobile-copy">Vedic charts, compatibility, and your Tamil calendar.</span></p><div class="features"><span>Birth charts</span><span>Porutham</span><span>Tamil calendar</span></div><a class="pill" href="aura/index.html">Discover AURA <span>↗</span></a></div>
-<div class="product-art" aria-hidden="true"><div class="orbital orbital-one"></div><div class="orbital orbital-two"></div><div class="art-glow"></div><span class="art-caption caption-top">Rooted in tradition.</span><img src="assets/optimized/images/aura.476e6b0002960b94.webp" alt="" width="1280" height="1280" loading="lazy"><span class="art-caption caption-bottom">Designed for the present.</span></div>
-<div class="scene-bottom"><span class="small-label">The everyday collection</span><a class="next-link" href="#lumen">Up next · Lumen <span>↓</span></a></div>
-</section>
-<section id="lumen" class="scene product lumen" aria-labelledby="lumen-title">
-<div class="product-copy"><p class="eyebrow"><span class="status-dot"></span> Small steps. Brighter minds.</p><h2 id="lumen-title">Lumen<span>.</span></h2><p class="product-tagline"><span class="desktop-copy">Find your spark.<br>Keep it growing.</span><span class="mobile-copy">Small quizzes. Big sparks.</span></p><p class="description"><span class="desktop-copy">Quiz-based revision for grades 9–12. Build understanding with calm practice, clear explanations, and achievable goals.</span><span class="mobile-copy">Revise grades 9–12, one clear answer at a time.</span></p><div class="features"><span>Grades 9–12</span><span>Practice quizzes</span><span>Clear explanations</span></div><a class="pill" href="lumen/index.html">Discover Lumen <span>↗</span></a></div>
-<div class="product-art" aria-hidden="true"><div class="orbital orbital-one"></div><div class="orbital orbital-two"></div><div class="art-glow"></div><span class="art-caption caption-top">One question at a time.</span><img src="assets/optimized/images/lumen.19a65105a4ebe278.webp" alt="" width="1280" height="1280" loading="lazy"><span class="art-caption caption-bottom">A little more confident, every day.</span></div>
-<div class="scene-bottom"><span class="small-label">The everyday collection</span><a class="next-link" href="#studio">Meet the studio <span>↓</span></a></div>
-</section>
-<section id="studio" class="scene studio" aria-labelledby="studio-title">
-<div class="studio-afterglow" aria-hidden="true"><img src="assets/optimized/images/glitchlabs.28737668f879555d.webp" alt="" width="1280" height="1280"></div>
-<div class="studio-content"><p class="eyebrow"><span class="studio-signal" aria-hidden="true"></span> Small studio. Personal by design.</p><h2 id="studio-title">A little different.<br><span>A lot more human.</span></h2><p>We make room for what matters.<br>Focused apps. Thoughtful details. Your everyday, a little better.</p><a class="studio-contact" href="mailto:glitchlabsio@gmail.com">Say hello <span aria-hidden="true">↗</span></a></div>
-<footer><div class="footer-top"><a class="brand" href="#home"><img src="assets/optimized/images/glitchlabs.28737668f879555d.webp" alt="" width="32" height="32">gLitCh Labs</a><div class="footer-links"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://github.com/acoaria4/gLitCh-Labs-Releases">GitHub ↗</a></div></div><div class="footer-bottom"><span>© <span id="year">2026</span> gLitCh Labs</span><div class="privacy-links"><span>Privacy:</span><a href="expenses/privacy.html">Expenses</a><a href="aura/privacy.html">AURA</a><a href="lumen/privacy.html">Lumen</a></div><a href="#home">Back to top ↑</a></div></footer>
-</section>
-</main>
-<nav class="scene-nav" aria-label="Page sections"><a href="#home" aria-label="Home" aria-current="location"><span>Home</span></a><a href="#expenses" aria-label="Expenses"><span>Expenses</span></a><a href="#aura" aria-label="AURA"><span>AURA</span></a><a href="#lumen" aria-label="Lumen"><span>Lumen</span></a><a href="#studio" aria-label="Studio"><span>Studio</span></a></nav>
-<nav class="section-controls" aria-label="Move between sections"><button type="button" id="previous-section" aria-label="Previous section" title="Previous section (↑)">↑</button><button type="button" id="next-section" aria-label="Next section" title="Next section (↓)">↓</button></nav>
-<button class="motion-toggle" aria-pressed="false" aria-label="Pause ambient animation" title="Pause ambient animation">Ⅱ</button>
-</body></html>
+  <a class="skip-link" href="#main-content" tabindex="0">Skip to content</a>
+  <header class="masthead">
+    <button class="chrome-control index-toggle js-control" type="button" aria-haspopup="dialog" aria-controls="collection-index" aria-expanded="false">
+      <span class="menu-glyph" aria-hidden="true"></span>Index
+    </button>
+    <a class="studio-signature" href="./" aria-label="gLitCh Labs collection">
+      <span class="signature-type">gLitCh <small>Labs</small></span>
+    </a>
+    <a id="studio" class="chrome-control studio-site" href="./about.html">Studio <span class="diagonal-arrow" aria-hidden="true">→</span></a>
+    <a class="chrome-control close-story" href="./" aria-label="Close story and return to collection" hidden>Close <span class="cross-glyph" aria-hidden="true"></span></a>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section class="collection-view" id="collection" aria-labelledby="collection-title">
+      <div class="fabric-stage" aria-hidden="true"><canvas class="fabric"></canvas></div>
+      <nav id="home" class="objects" aria-label="Select an app">
+        <a id="expenses" href="./expenses/" class="object" tabindex="0">
+          <span class="object-seat"><img src="./assets/expenses.webp" srcset="./assets/expenses-480.webp 480w, ./assets/expenses.webp 1024w" sizes="(max-width: 600px) 145px, 300px" class="object-art" width="1024" height="1024" alt=""></span>
+          <span class="object-caption">
+            <span class="object-name"><span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span> <span class="object-arrow" aria-hidden="true">↗</span></span>
+            <span class="object-purpose">Spending &amp; bill splits</span>
+          </span>
+        </a>
+        <a id="aura" href="./aura/" class="object" tabindex="0">
+          <span class="object-seat"><img src="./assets/aura.webp" srcset="./assets/aura-480.webp 480w, ./assets/aura.webp 1024w" sizes="(max-width: 600px) 145px, 300px" class="object-art" width="1024" height="1024" alt=""></span>
+          <span class="object-caption">
+            <span class="object-name"><span data-wordmark="aura">AURA<span class="name-dot" aria-hidden="true">.</span></span> <span class="object-arrow" aria-hidden="true">↗</span></span>
+            <span class="object-purpose">Birth charts &amp; Tamil calendar</span>
+          </span>
+        </a>
+        <a id="lumen" href="./lumen/" class="object" tabindex="0">
+          <span class="object-seat"><img src="./assets/lumen.webp" srcset="./assets/lumen-480.webp 480w, ./assets/lumen.webp 1024w" sizes="(max-width: 600px) 145px, 300px" class="object-art" width="1024" height="1024" alt=""></span>
+          <span class="object-caption">
+            <span class="object-name"><span data-wordmark="lumen">Lumen<span class="name-dot" aria-hidden="true">.</span></span> <span class="object-arrow" aria-hidden="true">↗</span></span>
+            <span class="object-purpose">Quizzes for Grades 9–12</span>
+          </span>
+        </a>
+      </nav>
+      <h1 class="collection-title" id="collection-title">
+        <span class="title-line">Small by choice.</span>
+        <span class="title-line"><em>Thoughtful by nature.</em></span>
+      </h1>
+      <div class="collection-foot">
+        <p class="explore-hint"><span class="hint-line" aria-hidden="true"></span>Choose an app to explore</p>
+        <button class="chrome-control sound-switch js-control" type="button" aria-pressed="false">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="sound-state">Sound off</span>
+      </button>
+      </div>
+    </section>
+    <article class="story-view" aria-labelledby="story-title" hidden>
+      <section class="story-cover" aria-labelledby="story-title">
+        <div class="cover-photo" aria-hidden="true"></div>
+        <div class="cover-type" id="product-title">
+          <h2 id="story-title" tabindex="-1"></h2>
+          <p class="cover-intro"></p>
+          <nav id="download" tabindex="-1" class="download-options cover-stores" aria-label="Downloads"></nav>
+          <button type="button" class="read-story js-control"><span class="down-line" aria-hidden="true">↓</span> Explore the story</button>
+        </div>
+      </section>
+      <div id="story-content"></div>
+    </article>
+  </main>
+  <dialog id="collection-index" class="index-sheet" aria-labelledby="index-heading">
+    <div class="index-inner">
+      <div class="index-top"><span class="studio-signature"><span class="signature-type">gLitCh <small>Labs</small></span></span>
+        <button class="chrome-control index-close" type="button">Close <span class="cross-glyph" aria-hidden="true"></span></button>
+      </div>
+      <nav class="index-navigation" aria-labelledby="index-heading">
+        <h2 id="index-heading">Collection index</h2>
+        <a class="index-item" href="./expenses/" tabindex="0"><span class="index-num">01</span><img data-src="./assets/expenses-480.webp" width="60" height="60" alt=""><span><span data-wordmark="expenses">Expenses<span class="name-dot" aria-hidden="true">.</span></span> <small>Spending &amp; bill splits</small></span><i aria-hidden="true">↗</i></a>
+        <a class="index-item" href="./aura/" tabindex="0"><span class="index-num">02</span><img data-src="./assets/aura-480.webp" width="60" height="60" alt=""><span><span data-wordmark="aura">AURA<span class="name-dot" aria-hidden="true">.</span></span> <small>Birth charts &amp; Tamil calendar</small></span><i aria-hidden="true">↗</i></a>
+        <a class="index-item" href="./lumen/" tabindex="0"><span class="index-num">03</span><img data-src="./assets/lumen-480.webp" width="60" height="60" alt=""><span><span data-wordmark="lumen">Lumen<span class="name-dot" aria-hidden="true">.</span></span> <small>Quizzes for Grades 9–12</small></span><i aria-hidden="true">↗</i></a>
+        <a class="index-return" href="./">View the collection <span aria-hidden="true">→</span></a>
+      </nav>
+      <div class="index-foot"><nav aria-label="Studio"><a href="./about.html">About</a><a href="./contact.html">Contact</a></nav><button class="chrome-control sound-switch index-sound" type="button" aria-pressed="false">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="sound-state">Sound off</span>
+      </button></div>
+    </div>
+  </dialog>
+</body>
+</html>
