@@ -1,0 +1,131 @@
+name: Studio promotion
+
+on:
+  pull_request:
+    branches: [main]
+    paths: &release_paths
+      - studio-release.json
+      - .github/workflows/studio-promotion.yml
+      - scripts/promotion/**
+  push:
+    branches: [main]
+    paths: *release_paths
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Deploy the current main release after validation
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    name: Build and check the pinned studio
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out release instructions
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read the source commit
+        id: release
+        shell: python
+        run: |
+          import json, os, re
+          from pathlib import Path
+          release = json.loads(Path("studio-release.json").read_text())
+          if set(release) != {"source_commit"} or not re.fullmatch("[0-9a-f]{40}", release["source_commit"]):
+              raise SystemExit("studio-release.json requires a full lowercase source commit SHA")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print("commit=" + release["source_commit"], file=output)
+
+      - name: Check out the approved prototype revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: acoaria4/glitch-labs-prototypes
+          ref: ${{ steps.release.outputs.commit }}
+          path: studio-source
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Build the preview and production routes
+        working-directory: studio-source
+        shell: bash
+        run: |
+          node scripts/build-v5-pages.mjs --check
+          node scripts/build-v5-pages.mjs --stage-production
+          shopt -s nullglob
+          builds=(.cache/v5-rehearsal-*/)
+          [[ ${#builds[@]} -eq 1 ]]
+          mv "${builds[0]}" "$RUNNER_TEMP/staged-site"
+
+      - name: Include historical assets and check production content
+        shell: bash
+        run: |
+          stage="$RUNNER_TEMP/staged-site"
+          python3 scripts/promotion/include_legacy.py "$stage" .
+          python3 studio-source/scripts/check-v5-release.py --production --root "$stage" --reference studio-source/v1
+          test -z "$(find "$stage" -type l -print -quit)"
+
+      - name: Upload the checked site
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/staged-site
+          include-hidden-files: true
+
+  deploy:
+    name: Publish to theglitchlabs.com
+    needs: build
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - name: Ensure this is still the current release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Deploy the checked artifact
+        id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify:
+    name: Verify the public domain
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/upload
+      - name: Compare the live site to the deployed artifact
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/deployed"
+          tar -xf "$RUNNER_TEMP/upload/artifact.tar" -C "$RUNNER_TEMP/deployed"
+          python3 scripts/promotion/verify_live.py "$RUNNER_TEMP/deployed"
