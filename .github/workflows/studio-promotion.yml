@@ -27,6 +27,9 @@ concurrency:
 jobs:
   build:
     name: Build and check the pinned studio
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+      published: ${{ steps.release.outputs.published }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -35,17 +38,12 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Read the source commit
+      - name: Test promotion and rollback rules
+        run: python3 -B scripts/promotion/test_release.py
+
+      - name: Validate studio version and source tag
         id: release
-        shell: python
-        run: |
-          import json, os, re
-          from pathlib import Path
-          release = json.loads(Path("studio-release.json").read_text())
-          if set(release) != {"source_commit"} or not re.fullmatch("[0-9a-f]{40}", release["source_commit"]):
-              raise SystemExit("studio-release.json requires a full lowercase source commit SHA")
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              print("commit=" + release["source_commit"], file=output)
+        run: python3 scripts/promotion/release.py
 
       - name: Check out the approved prototype revision
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -76,6 +74,8 @@ jobs:
         run: |
           stage="$RUNNER_TEMP/staged-site"
           python3 scripts/promotion/include_legacy.py "$stage" .
+          test ! -e "$stage/version.json"
+          mv "$RUNNER_TEMP/version.json" "$stage/version.json"
           python3 studio-source/scripts/check-v5-release.py --production --root "$stage" --reference studio-source/v1
           test -z "$(find "$stage" -type l -print -quit)"
 
@@ -129,3 +129,23 @@ jobs:
           mkdir "$RUNNER_TEMP/deployed"
           tar -xf "$RUNNER_TEMP/upload/artifact.tar" -C "$RUNNER_TEMP/deployed"
           python3 scripts/promotion/verify_live.py "$RUNNER_TEMP/deployed"
+
+  tag:
+    name: Tag the verified studio release
+    needs: [build, verify]
+    if: github.ref == 'refs/heads/main' && needs.verify.result == 'success' && needs.build.outputs.published == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: write
+    steps:
+      - name: Create the release tag without moving existing tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        shell: bash
+        run: |
+          [[ "$VERSION" =~ ^[1-9][0-9]*\.(0|[1-9][0-9]*)$ ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/git/refs" --method POST \
+            -f ref="refs/tags/studio-v$VERSION" -f sha="$GITHUB_SHA"
