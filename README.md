@@ -1,19 +1,19 @@
 # gLitCh Labs studio website
 
-This repository publishes [theglitchlabs.com](https://theglitchlabs.com/). The [prototypes repository](https://github.com/acoaria4/glitch-labs-prototypes) holds the editable site, its build scripts, and the tester preview. The commit in `studio-release.json` selects the production version.
+[The live version](https://theglitchlabs.com/version.json) identifies the studio version and exact source commit currently served by [theglitchlabs.com](https://theglitchlabs.com/). The [Prototypes repository](https://github.com/acoaria4/glitch-labs-prototypes) owns the numbering and editable site. The shared baseline is `5.0`.
 
 ## Promote a tested revision
 
-1. Test the revision in the prototypes repository and copy its full 40-character commit SHA.
-2. Open a pull request against `main` in this repository. Change the `source_commit` value in `studio-release.json` to that SHA. Include a link to the source changes and what testers should check.
-3. Review the **Build and check the pinned studio** result. It generates the production site, checks the public routes, store destinations, policy pages, ownership files and invite handler, and packages the site for Pages. The PR run makes its `github-pages` artifact available for inspection.
-4. Merge the approved PR. The [Studio promotion workflow](https://github.com/acoaria4/gLitCh-Labs-Releases/actions/workflows/studio-promotion.yml) builds from the same source commit, deploys the checked artifact, and compares every published file to the live custom domain. It also requests both Expenses invitation URL formats and a missing page to verify the branded 404. A release is complete when **Verify the public domain** passes.
+1. Test and merge the versioned branch in Prototypes. Keep the branch available. Its exact tip must be part of Prototypes `main`.
+2. From the sibling Prototypes checkout, run `python scripts/promote-studio.py 5.1-homepagePolish` with the approved branch name. Check the printed SHA and repeat with `--apply` to create the source tag and a draft PR in this repository. Skipped versions are fine.
+3. Review the matching branch, the `version` and full `source_commit` in `studio-release.json`, and the **Build and check the pinned studio** result. The [Studio promotion workflow](https://github.com/acoaria4/gLitCh-Labs-Releases/actions/workflows/studio-promotion.yml) checks the Prototypes tag, builds the pinned commit, adds historical assets and generates `version.json`. The PR run includes the checked Pages artifact for review.
+4. Merge the approved PR. The workflow rebuilds from the same commit, deploys and compares every public file, both invitation formats and the branded 404 to the checked artifact. Once verification passes, Releases creates its own `studio-vX.Y` tag at the deployment commit. The two tags refer to different repositories and share the same version.
 
-For a rehearsal, run the workflow manually with **Deploy the current main release after validation** unchecked. To retry a production deployment, run it from the latest `main` with that option checked.
+For a rehearsal, run the workflow manually with **Deploy the current main release after validation** unchecked. To retry a production deployment, run it from the latest `main` with that option checked. A retry of an already verified version preserves its original tag.
 
 ## Roll back
 
-Revert the promotion PR, or open a PR restoring the previous working `source_commit`. Merge after its build passes and check the live verification result. The selected commit and its deployment history are visible in GitHub.
+Restore the entire manifest from the previous verified tag on a rollback branch, for example `git restore --source=studio-v5.0 -- studio-release.json`. Review and merge that PR after the build passes. Check live verification and the public version again. Never retag an existing version or revert the versioning workflow to recover an older site.
 
 ## Historical URLs
 

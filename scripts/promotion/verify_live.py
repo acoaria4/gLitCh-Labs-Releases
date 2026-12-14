@@ -22,7 +22,7 @@ class NoRedirects(HTTPRedirectHandler):
 
 
 def checks(stage):
-    for required in ("index.html", "404.html", INVITE):
+    for required in ("index.html", "404.html", "version.json", INVITE):
         if not (stage / required).is_file():
             raise ValueError(f"Missing {required} in staged site {stage}")
 
