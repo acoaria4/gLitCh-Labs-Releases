@@ -23,6 +23,27 @@ class ReleaseTests(unittest.TestCase):
                 release.validate(bad)
         self.git.assert_not_called()
 
+    def test_unknown_generation_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "no builder"):
+            release.validate(dict(self.pin, version="7.0"))
+        self.git.assert_not_called()
+
+    def test_each_generation_uses_its_own_builder(self):
+        for version, expected in (("5.1", "builder=scripts/build-v5-pages.mjs\nchecker=scripts/check-v5-release.py\n"),
+                                  ("6.5", "builder=v6-c/build.mjs\nchecker=scripts/check-v6-release.py\n")):
+            pin = dict(self.pin, version=version)
+            self.git.side_effect = [self.source.replace("5.3", version), ""]
+            with self.subTest(version), TemporaryDirectory() as tmp:
+                folder = Path(tmp)
+                manifest = folder / "studio-release.json"
+                manifest.write_text(json.dumps(pin), encoding="utf-8")
+                with patch.object(release, "MANIFEST", str(manifest)), patch.dict(
+                    os.environ, GITHUB_HEAD_REF=f"{version}-someChange", RUNNER_TEMP=tmp,
+                    GITHUB_OUTPUT=str(folder / "output"), GITHUB_STEP_SUMMARY=str(folder / "summary")
+                ):
+                    release.main()
+                self.assertTrue((folder / "output").read_text(encoding="utf-8").endswith(expected))
+
     def test_source_tag_is_required_and_pinned(self):
         for tag in ("", self.source.replace("a" * 40, "b" * 40)):
             self.git.return_value = tag

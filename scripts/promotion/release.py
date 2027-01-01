@@ -9,6 +9,11 @@ import subprocess
 
 SOURCE = "https://github.com/acoaria4/glitch-labs-prototypes.git"
 MANIFEST = "studio-release.json"
+# Each studio generation has its own page builder and release check in Prototypes.
+STUDIOS = {
+    "5": ("scripts/build-v5-pages.mjs", "scripts/check-v5-release.py"),
+    "6": ("v6-c/build.mjs", "scripts/check-v6-release.py"),
+}
 
 
 def git(*args):
@@ -24,6 +29,8 @@ def validate(release, branch=""):
         raise ValueError(f"{MANIFEST} requires an X.Y version and full lowercase source commit SHA")
 
     version = release["version"]
+    if version.split(".")[0] not in STUDIOS:
+        raise ValueError(f"Studio {version} has no builder. Add its generation to STUDIOS in release.py")
     tag = f"refs/tags/studio-v{version}"
     if git("ls-remote", "--refs", SOURCE, tag) != f"{release['source_commit']}\t{tag}":
         raise ValueError(f"Prototypes {tag} is missing or does not match source_commit")
@@ -45,8 +52,10 @@ def main():
     release = json.loads(Path(MANIFEST).read_text(encoding="utf-8"))
     published = validate(release, os.environ.get("GITHUB_HEAD_REF", ""))
     version, sha = release["version"], release["source_commit"]
+    builder, checker = STUDIOS[version.split(".")[0]]
     with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-        print(f"version={version}", f"commit={sha}", f"published={str(published).lower()}", sep="\n", file=out)
+        print(f"version={version}", f"commit={sha}", f"published={str(published).lower()}",
+              f"builder={builder}", f"checker={checker}", sep="\n", file=out)
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
         print(f"### Studio {version}\n\n[Approved source {sha[:12]}]({SOURCE.removesuffix('.git')}/commit/{sha})", file=out)
     public = {**release, "environment": "production"}

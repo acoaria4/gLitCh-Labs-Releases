@@ -60,23 +60,27 @@ jobs:
 
       - name: Build the preview and production routes
         working-directory: studio-source
+        env:
+          BUILDER: ${{ steps.release.outputs.builder }}
         shell: bash
         run: |
-          node scripts/build-v5-pages.mjs --check
-          node scripts/build-v5-pages.mjs --stage-production
+          node "$BUILDER" --check
+          node "$BUILDER" --stage-production
           shopt -s nullglob
-          builds=(.cache/v5-rehearsal-*/)
+          builds=(.cache/v*-rehearsal-*/)
           [[ ${#builds[@]} -eq 1 ]]
           mv "${builds[0]}" "$RUNNER_TEMP/staged-site"
 
       - name: Include historical assets and check production content
+        env:
+          CHECKER: ${{ steps.release.outputs.checker }}
         shell: bash
         run: |
           stage="$RUNNER_TEMP/staged-site"
           python3 scripts/promotion/include_legacy.py "$stage" .
           test ! -e "$stage/version.json"
           mv "$RUNNER_TEMP/version.json" "$stage/version.json"
-          python3 studio-source/scripts/check-v5-release.py --production --root "$stage" --reference studio-source/v1
+          python3 "studio-source/$CHECKER" --production --root "$stage" --reference studio-source/v1
           test -z "$(find "$stage" -type l -print -quit)"
 
       - name: Upload the checked site
